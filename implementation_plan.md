@@ -1,41 +1,32 @@
-# Plano de Implementação - Planilha Financeira Profissional
+# Plano de Implementação - Planilha Financeira Profissional (V2)
 
-Este documento detalha a estrutura e as funcionalidades da planilha de organização financeira pessoal.
+Este documento detalha a estrutura e as funcionalidades da planilha de organização financeira pessoal, focando na implementação das funcionalidades que faltam.
 
 ## 1. Visão Geral
-A planilha será compatível com Excel e Google Sheets, focada em automação de cálculos e visualização clara de gastos fixos, variáveis e "invisíveis".
+A planilha será compatível com Excel e Google Sheets, focada em automação de cálculos e visualização clara de gastos fixos, variáveis e "invisíveis", com uma estética "Dark Mode Fintech".
 
-## 2. Estrutura de Abas
+## User Review Required
+> [!IMPORTANT]
+> A planilha usará o ano de 2026 como base, dado o contexto atual.
+> As cores serão alteradas para um esquema de cores Dark Mode (Cinza Escuro, Azul Neon, Verde Esmeralda).
 
-### Aba: Dashboard (Design Premium)
-- **Tema Escuro (Dark Mode)**: Fundo escuro com cores vibrantes para os dados.
-- **Efeito Glassmorphism**: Cards de resumo com bordas leves e visual translúcido.
-- **KPIs Dinâmicos**: Receita, Despesas Totais, Saldo Livre e % de Progresso da Poupança.
-- **Gráficos Avançados**: Gráfico de Rosca (Donut) para gastos e Barras para Orçado vs. Real.
+## Proposed Changes
 
-### Aba: Lançamentos (Uso Diário)
-- Interface limpa com dropdowns inteligentes.
-- Categorias detalhadas, incluindo:
-  - **Dívidas**: Estratégia de Debt Snowball (Bola de Neve).
-  - **Sinking Funds**: Reservas para gastos futuros (Viagens, Manutenção Corretiva).
+### [Core Management]
+#### [MODIFY] [create_spreadsheet.py](file:///c:/Users/Kelwin/Pictures/repositório/Planilias/create_spreadsheet.py)
+- **Atualização da Paleta de Cores**: Alterar `self.COLORS` para tons mais escuros.
+- **Implementação da Aba "Metas & Sinking Funds"**: Adicionar método `create_goals_sheet`.
+- **Implementação da Aba "Calculadora de Dívidas"**: Adicionar método `create_debt_snowball_sheet`.
+- **Melhoria do Dashboard**: Adicionar novos KPIs e melhorar a disposição dos gráficos.
 
-### Aba: Metas e Sinking Funds (Novo)
-- Acompanhamento de objetivos específicos (ex: Troca de Carro, Reserva de Emergência).
-- Cálculo automático de quanto guardar por mês para atingir a meta.
+## Verification Plan
 
-### Aba: Configurações
-- Definição do Salário.
-- Configuração de metas de economia.
+### Automated Tests
+- Executar `python create_spreadsheet.py` e verificar se o arquivo é gerado sem erros.
 
-## 3. Design de Saída e Estética
-- **Paleta de Cores**: Tons de cinza escuro, azul neon e verde esmeralda para um visual "Fintech".
-- **Fontes**: Uso de fontes modernas (Inter ou Roboto, se disponível; Calibri/Arial como fallback).
-- **Interatividade**: Segmentadores de dados (Slicers) para filtrar meses ou categorias no Dashboard.
+### Manual Verification
+- Abrir o arquivo `Planilha_Financeira_Executiva_2026.xlsx` no Excel ou Google Sheets.
+- Verificar se todas as abas foram criadas corretamente.
+- Testar os dropdowns na aba "Lançamentos".
+- Verificar se as fórmulas do Dashboard estão funcionando (atualizar um valor em Lançamentos e ver o gráfico mudar).
 
-## 4. Recursos Avançados Incluídos
-- **Calculadora de Dívidas (Snowball)**: Ajuda a priorizar qual conta pagar primeiro.
-- **Sinking Funds**: Gestão de reservas para que você nunca seja pego de surpresa por gastos anuais (IPVA, IPTU).
-
-## 4. Próximos Passos
-1. Geração do arquivo `.xlsx`.
-2. Criação do arquivo `README.md` com instruções de uso.
